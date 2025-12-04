@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowRight, Waves, Users, BarChart3, Sparkles, Trophy, MessageCircle, Calendar } from 'lucide-react';
-import { Section } from '../../App';
+import type { Section } from '../../App';
 
 interface HeroProps {
   onNavigate: (section: Section) => void;

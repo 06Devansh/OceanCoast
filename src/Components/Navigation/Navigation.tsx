@@ -1,6 +1,6 @@
 import React from 'react';
 import { Waves, Calendar, Users, BarChart3, Sparkles, Trophy, MessageCircle, Info } from 'lucide-react';
-import { Section } from '../../App';
+import type { Section } from '../../App';
 
 interface NavigationProps {
   activeSection: Section;

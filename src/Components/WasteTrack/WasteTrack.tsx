@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import './WasteTrack.css';
 import { BarChart3, Mic, Plus, Trash2, Map, TrendingUp, PieChart, Download } from 'lucide-react';
 
 interface WasteData {

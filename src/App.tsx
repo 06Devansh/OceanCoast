@@ -1,35 +1,51 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React, { useState } from 'react';
+import './index.css'
+import { Navigation } from './Components/Navigation/Navigation';
+import { Hero } from './Components/Hero/Hero';
+import { EventScheduler } from './Components/EventScheduler/EventScheduler';
+import { VolunteerHub } from './Components/VolunteerHub/VolunteerHub';
+import { WasteTrack } from './Components/WasteTrack/WasteTrack';
+import { ContentCraft } from './Components/ContentCraft/ContentCraft';
+import { ImpactVision } from './Components/ImpactVision/ImpactVision';
+import { EduEngage } from './Components/EduEngage/EduEngage';
+import { AboutUs } from './Components/AboutUs/AboutUs';
+
+export type Section = 'home' | 'events' | 'volunteers' | 'waste' | 'content' | 'impact' | 'chat' | 'about';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [activeSection, setActiveSection] = useState<Section>('home');
+
+  const renderSection = () => {
+    switch (activeSection) {
+      case 'home':
+        return <Hero onNavigate={setActiveSection} />;
+      case 'events':
+        return <EventScheduler />;
+      case 'volunteers':
+        return <VolunteerHub />;
+      case 'waste':
+        return <WasteTrack />;
+      case 'content':
+        return <ContentCraft />;
+      case 'impact':
+        return <ImpactVision />;
+      case 'chat':
+        return <EduEngage />;
+      case 'about':
+        return <AboutUs />;
+      default:
+        return <Hero onNavigate={setActiveSection} />;
+    }
+  };
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <div className="min-h-screen bg-gradient-to-br from-sky-50 via-blue-50 to-cyan-50">
+      <Navigation activeSection={activeSection} onNavigate={setActiveSection} />
+      <main className="pt-20">
+        {renderSection()}
+      </main>
+    </div>
+  );
 }
 
-export default App
+export default App;

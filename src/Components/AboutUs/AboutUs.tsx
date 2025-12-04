@@ -1,69 +1,72 @@
 import React from 'react';
+// import devanshImg from '../../assets/Snapchat-1831350942.jpg';
+import devanshImg from '../../assets/Screenshot 2025-12-04 171413.png';
+import SnehaImg from '../../assets/SnehaGupta.jpg';
 import { Heart, Users, Target, Award, MapPin, Calendar, Mail, Phone, Linkedin, Twitter } from 'lucide-react';
 
 export const AboutUs: React.FC = () => {
   const teamMembers = [
-    {
-      id: '1',
-      name: 'Dr. Priya Sharma',
-      role: 'Founder & CEO',
-      bio: 'Marine biologist with 15+ years of experience in coastal conservation. Former researcher at TIFR.',
-      image: 'https://images.pexels.com/photos/3785077/pexels-photo-3785077.jpeg?auto=compress&cs=tinysrgb&w=400',
-      linkedin: '#',
-      twitter: '#'
-    },
-    {
-      id: '2',
-      name: 'Rajesh Kumar',
-      role: 'CTO & AI Lead',
-      bio: 'Tech entrepreneur passionate about using AI for environmental solutions. Former Google engineer.',
-      image: 'https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=400',
-      linkedin: '#',
-      twitter: '#'
-    },
-    {
-      id: '3',
-      name: 'Anita Patel',
-      role: 'Community Manager',
-      bio: 'Social impact specialist with expertise in volunteer management and community engagement.',
-      image: 'https://images.pexels.com/photos/3756679/pexels-photo-3756679.jpeg?auto=compress&cs=tinysrgb&w=400',
-      linkedin: '#',
-      twitter: '#'
-    },
-    {
-      id: '4',
-      name: 'Vikram Singh',
-      role: 'Operations Director',
-      bio: 'Environmental engineer focused on waste management systems and sustainable operations.',
-      image: 'https://images.pexels.com/photos/2182970/pexels-photo-2182970.jpeg?auto=compress&cs=tinysrgb&w=400',
-      linkedin: '#',
-      twitter: '#'
-    }
-  ];
+  {
+    id: '1',
+    name: 'Devansh Porwal',
+    role: 'Founder & CEO',
+    bio: 'Marine biologist with 15+ years of experience in coastal conservation. Former researcher at TIFR.',
+    image: devanshImg,
+    linkedin: '#',
+    twitter: '#'
+  },
+  {
+    id: '2',
+    name: 'Sneha Gupta',
+    role: 'CTO & AI Lead',
+    bio: 'Tech entrepreneur passionate about using AI for environmental solutions. Former Google engineer.',
+    image: SnehaImg,
+    linkedin: '#',
+    twitter: '#'
+  },
+  {
+    id: '3',
+    name: 'Vibhti Hardoneeya',
+    role: 'Community Manager',
+    bio: 'Social impact specialist with expertise in volunteer management and community engagement.',
+    image: 'https://images.pexels.com/photos/3756679/pexels-photo-3756679.jpeg?auto=compress&cs=tinysrgb&w=400',
+    linkedin: '#',
+    twitter: '#'
+  },
+  {
+    id: '4',
+    name: 'Parvraj Jain',
+    role: 'Operations Director',
+    bio: 'Environmental engineer focused on waste management systems and sustainable operations.',
+    image: 'https://images.pexels.com/photos/2182970/pexels-photo-2182970.jpeg?auto=compress&cs=tinysrgb&w=400',
+    linkedin: '#',
+    twitter: '#'
+  }
+];
 
   const milestones = [
     {
-      year: '2020',
+      year: '2021',
       title: 'Foundation',
       description: 'CleanCoast was founded with a vision to revolutionize beach cleanup efforts in Mumbai'
     },
     {
-      year: '2021',
+      year: '2022',
       title: 'First AI Integration',
       description: 'Launched our first AI-powered volunteer matching system'
     },
     {
-      year: '2022',
+      year: '2023',
       title: '10,000 Volunteers',
       description: 'Reached milestone of 10,000 registered volunteers across Mumbai'
     },
     {
-      year: '2023',
+      year: '2024',
       title: 'Government Partnership',
       description: 'Partnered with BMC and Maharashtra Pollution Control Board'
     },
     {
-      year: '2024',
+      year: '2025',
       title: 'Platform 2.0',
       description: 'Launched comprehensive AI-powered platform with gamification'
     }
@@ -207,15 +210,15 @@ export const AboutUs: React.FC = () => {
         <h2 className="text-4xl font-bold text-center mb-12">Our Impact So Far</h2>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
           <div>
-            <div className="text-4xl font-bold mb-2">25,000+</div>
+            <div className="text-4xl font-bold mb-2">30,000+</div>
             <div className="text-sky-100">Kilograms of Waste Removed</div>
           </div>
           <div>
-            <div className="text-4xl font-bold mb-2">12,000+</div>
+            <div className="text-4xl font-bold mb-2">15,000+</div>
             <div className="text-sky-100">Active Volunteers</div>
           </div>
           <div>
-            <div className="text-4xl font-bold mb-2">200+</div>
+            <div className="text-4xl font-bold mb-2">300+</div>
             <div className="text-sky-100">Cleanup Events Organized</div>
           </div>
           <div>
@@ -273,8 +276,8 @@ export const AboutUs: React.FC = () => {
               <Phone className="w-6 h-6 text-white" />
             </div>
             <h3 className="text-lg font-semibold text-gray-900 mb-2">Call Us</h3>
-            <p className="text-gray-600">+91 98765 43210</p>
-            <p className="text-gray-600">+91 87654 32109</p>
+            <p className="text-gray-600">+91 940xxxxxxx</p>
+            <p className="text-gray-600">+91 876xxxxxxx</p>
           </div>
           
           <div>
