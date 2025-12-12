@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MessageCircle, Send, BookOpen, Award, HelpCircle, Lightbulb, Star } from 'lucide-react';
+import { MessageCircle, Send, Award, HelpCircle, Lightbulb, Star } from 'lucide-react';
 
 interface Message {
   id: string;

@@ -1,62 +1,56 @@
-import React, { useState } from 'react';
-import { Calendar, MapPin, Users, Clock, Plus, Search, Filter, ChevronRight } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Calendar, MapPin, Users, Clock, Plus, Search, ChevronRight } from 'lucide-react';
+import { api } from '../../lib/api'
+import type { EventDto, CreateEventInput } from '../../lib/api'
 
-interface Event {
-  id: string;
-  title: string;
-  date: string;
-  time: string;
-  location: string;
-  volunteers: number;
-  maxVolunteers: number;
-  tools: string[];
-  description: string;
-  status: 'upcoming' | 'ongoing' | 'completed';
-}
+type Event = EventDto
 
 export const EventScheduler: React.FC = () => {
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [filterStatus, setFilterStatus] = useState<'all' | 'upcoming' | 'ongoing' | 'completed'>('all');
+  const [events, setEvents] = useState<Event[]>([])
+  const [loading, setLoading] = useState<boolean>(true)
+  const [form, setForm] = useState<{
+    title: string
+    date: string
+    time: string
+    location: string
+    description: string
+    maxVolunteers: number
+    tools: string
+    status: 'upcoming' | 'ongoing' | 'completed'
+  }>({ title: '', date: '', time: '', location: '', description: '', maxVolunteers: 10, tools: '', status: 'upcoming' })
 
-  const events: Event[] = [
-    {
-      id: '1',
-      title: 'Juhu Beach Cleanup Drive',
-      date: '2024-03-15',
-      time: '07:00',
-      location: 'Juhu Beach, Mumbai',
-      volunteers: 45,
-      maxVolunteers: 60,
-      tools: ['Gloves', 'Trash bags', 'Picker tools'],
-      description: 'Join us for a morning cleanup at Juhu Beach. We\'ll focus on plastic waste and marine debris.',
-      status: 'upcoming'
-    },
-    {
-      id: '2',
-      title: 'Marine Drive Coastal Cleanup',
-      date: '2024-03-20',
-      time: '06:30',
-      location: 'Marine Drive, Mumbai',
-      volunteers: 78,
-      maxVolunteers: 100,
-      tools: ['Gloves', 'Trash bags', 'Data sheets'],
-      description: 'Early morning cleanup along Marine Drive with waste categorization and data collection.',
-      status: 'upcoming'
-    },
-    {
-      id: '3',
-      title: 'Versova Beach Community Drive',
-      date: '2024-03-10',
-      time: '08:00',
-      location: 'Versova Beach, Mumbai',
-      volunteers: 32,
-      maxVolunteers: 40,
-      tools: ['Gloves', 'Trash bags', 'Weighing scale'],
-      description: 'Community-led cleanup focusing on microplastics and fishing nets.',
-      status: 'completed'
+  useEffect(() => {
+    const load = async () => {
+      try {
+        const data = await api.getEvents()
+        setEvents(data)
+      } finally {
+        setLoading(false)
+      }
     }
-  ];
+    load()
+  }, [])
+
+  const createEvent = async () => {
+    const input: CreateEventInput = {
+      title: form.title,
+      date: form.date,
+      time: form.time || undefined,
+      location: form.location,
+      volunteers: 0,
+      maxVolunteers: form.maxVolunteers,
+      tools: form.tools.split(',').map((s) => s.trim()).filter(Boolean),
+      description: form.description,
+      status: form.status
+    }
+    const created = await api.createEvent(input)
+    setEvents((prev) => [...prev, created])
+    setShowCreateForm(false)
+    setForm({ title: '', date: '', time: '', location: '', description: '', maxVolunteers: 10, tools: '', status: 'upcoming' })
+  }
 
   const filteredEvents = events.filter(event => {
     const matchesSearch = event.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -117,7 +111,7 @@ export const EventScheduler: React.FC = () => {
 
       {/* Events Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {filteredEvents.map((event) => (
+        {(loading ? [] : filteredEvents).map((event) => (
           <div key={event.id} className="bg-white rounded-lg shadow-lg border border-gray-100 hover:shadow-xl transition-shadow duration-300">
             <div className="p-6">
               <div className="flex items-start justify-between mb-4">
@@ -213,26 +207,59 @@ export const EventScheduler: React.FC = () => {
               <input
                 type="text"
                 placeholder="Event title"
+                value={form.title}
+                onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
                 className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-transparent"
               />
               <input
                 type="date"
+                value={form.date}
+                onChange={(e) => setForm((f) => ({ ...f, date: e.target.value }))}
                 className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-transparent"
               />
               <input
                 type="time"
+                value={form.time}
+                onChange={(e) => setForm((f) => ({ ...f, time: e.target.value }))}
                 className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-transparent"
               />
               <input
                 type="text"
                 placeholder="Location"
+                value={form.location}
+                onChange={(e) => setForm((f) => ({ ...f, location: e.target.value }))}
                 className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-transparent"
               />
               <textarea
                 placeholder="Event description"
                 rows={3}
+                value={form.description}
+                onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
                 className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-transparent"
               />
+              <input
+                type="text"
+                placeholder="Tools (comma separated)"
+                value={form.tools}
+                onChange={(e) => setForm((f) => ({ ...f, tools: e.target.value }))}
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-transparent"
+              />
+              <input
+                type="number"
+                placeholder="Max volunteers"
+                value={form.maxVolunteers}
+                onChange={(e) => setForm((f) => ({ ...f, maxVolunteers: Number(e.target.value) }))}
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-transparent"
+              />
+              <select
+                value={form.status}
+                onChange={(e) => setForm((f) => ({ ...f, status: e.target.value as any }))}
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-transparent"
+              >
+                <option value="upcoming">upcoming</option>
+                <option value="ongoing">ongoing</option>
+                <option value="completed">completed</option>
+              </select>
               <div className="flex space-x-4">
                 <button
                   onClick={() => setShowCreateForm(false)}
@@ -241,7 +268,7 @@ export const EventScheduler: React.FC = () => {
                   Cancel
                 </button>
                 <button
-                  onClick={() => setShowCreateForm(false)}
+                  onClick={createEvent}
                   className="flex-1 px-4 py-3 bg-gradient-to-r from-sky-500 to-cyan-500 text-white rounded-lg hover:from-sky-600 hover:to-cyan-600 transition-colors duration-200"
                 >
                   Create Event

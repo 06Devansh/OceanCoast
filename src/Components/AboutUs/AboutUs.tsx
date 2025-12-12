@@ -2,7 +2,7 @@ import React from 'react';
 // import devanshImg from '../../assets/Snapchat-1831350942.jpg';
 import devanshImg from '../../assets/Screenshot 2025-12-04 171413.png';
 import SnehaImg from '../../assets/SnehaGupta.jpg';
-import { Heart, Users, Target, Award, MapPin, Calendar, Mail, Phone, Linkedin, Twitter } from 'lucide-react';
+import { Heart, Users, Target, Award, MapPin, Mail, Phone, Linkedin, Twitter } from 'lucide-react';
 
 export const AboutUs: React.FC = () => {
   const teamMembers = [

@@ -1,27 +1,43 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import './WasteTrack.css';
 import { BarChart3, Mic, Plus, Trash2, Map, TrendingUp, PieChart, Download } from 'lucide-react';
+import { api } from '../../lib/api'
+import type { WasteDto } from '../../lib/api'
 
-interface WasteData {
-  id: string;
-  type: string;
-  quantity: number;
-  weight: number;
-  location: string;
-  date: string;
-  volunteerId: string;
-}
+type WasteData = WasteDto
 
 export const WasteTrack: React.FC = () => {
   const [isRecording, setIsRecording] = useState(false);
   const [activeView, setActiveView] = useState<'overview' | 'log' | 'analytics'>('overview');
 
-  const wasteData: WasteData[] = [
-    { id: '1', type: 'Plastic Bottles', quantity: 45, weight: 2.3, location: 'Juhu Beach', date: '2024-03-10', volunteerId: '1' },
-    { id: '2', type: 'Cigarette Butts', quantity: 120, weight: 0.5, location: 'Marine Drive', date: '2024-03-11', volunteerId: '2' },
-    { id: '3', type: 'Food Wrappers', quantity: 78, weight: 1.2, location: 'Versova Beach', date: '2024-03-12', volunteerId: '3' },
-    { id: '4', type: 'Fishing Nets', quantity: 3, weight: 8.5, location: 'Worli Seaface', date: '2024-03-13', volunteerId: '4' },
-  ];
+  const [wasteData, setWasteData] = useState<WasteData[]>([])
+  const [entry, setEntry] = useState<{ type: string; quantity: number; weight: number; location: string }>({ type: '', quantity: 0, weight: 0, location: '' })
+  const [loading, setLoading] = useState<boolean>(true)
+
+  useEffect(() => {
+    const load = async () => {
+      try {
+        const data = await api.getWaste()
+        setWasteData(data)
+      } finally {
+        setLoading(false)
+      }
+    }
+    load()
+  }, [])
+
+  const addEntry = async () => {
+    const created = await api.createWaste({
+      type: entry.type,
+      quantity: entry.quantity,
+      weight: entry.weight,
+      location: entry.location,
+      date: new Date().toISOString(),
+      volunteerId: undefined
+    })
+    setWasteData((prev) => [created, ...prev])
+    setEntry({ type: '', quantity: 0, weight: 0, location: '' })
+  }
 
   const wasteTypes = [
     { name: 'Plastic Bottles', count: 245, percentage: 35, color: 'bg-blue-500' },
@@ -179,7 +195,7 @@ export const WasteTrack: React.FC = () => {
       <div className="bg-white rounded-lg shadow-lg p-6">
         <div className="flex items-center justify-between mb-6">
           <h3 className="text-xl font-bold text-gray-900">Manual Entry</h3>
-          <button className="flex items-center space-x-2 px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors duration-200">
+          <button onClick={addEntry} className="flex items-center space-x-2 px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors duration-200">
             <Plus className="w-4 h-4" />
             <span>Add Entry</span>
           </button>
@@ -189,22 +205,30 @@ export const WasteTrack: React.FC = () => {
           <input
             type="text"
             placeholder="Waste type"
+            value={entry.type}
+            onChange={(e) => setEntry((x) => ({ ...x, type: e.target.value }))}
             className="px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-transparent"
           />
           <input
             type="number"
             placeholder="Quantity"
+            value={entry.quantity}
+            onChange={(e) => setEntry((x) => ({ ...x, quantity: Number(e.target.value) }))}
             className="px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-transparent"
           />
           <input
             type="number"
             placeholder="Weight (kg)"
             step="0.1"
+            value={entry.weight}
+            onChange={(e) => setEntry((x) => ({ ...x, weight: Number(e.target.value) }))}
             className="px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-transparent"
           />
           <input
             type="text"
             placeholder="Location"
+            value={entry.location}
+            onChange={(e) => setEntry((x) => ({ ...x, location: e.target.value }))}
             className="px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-transparent"
           />
         </div>
@@ -213,7 +237,7 @@ export const WasteTrack: React.FC = () => {
       <div className="bg-white rounded-lg shadow-lg p-6">
         <h3 className="text-xl font-bold text-gray-900 mb-4">Recent Logs</h3>
         <div className="space-y-4">
-          {wasteData.map((entry) => (
+          {(loading ? [] : wasteData).map((entry) => (
             <div key={entry.id} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
               <div>
                 <h4 className="font-semibold text-gray-900">{entry.type}</h4>

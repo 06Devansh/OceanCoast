@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import './index.css'
 import { Navigation } from './Components/Navigation/Navigation';
 import { Hero } from './Components/Hero/Hero';

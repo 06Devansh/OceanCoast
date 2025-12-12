@@ -1,29 +1,23 @@
-import React, { useState } from 'react';
-import { Users, Trophy, Star, Award, Gamepad2, MapPin, Clock, Target } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Users, Trophy, Star, Gamepad2, Target } from 'lucide-react';
+import { api } from '../../lib/api'
+import type { VolunteerDto } from '../../lib/api'
 
-interface Volunteer {
-  id: string;
-  name: string;
-  points: number;
-  level: number;
-  badges: string[];
-  eventsAttended: number;
-  wasteCollected: number;
-  rank: number;
-}
+type Volunteer = VolunteerDto
 
 export const VolunteerHub: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'dashboard' | 'game' | 'leaderboard'>('dashboard');
 
-  const volunteers: Volunteer[] = [
-    { id: '1', name: 'Priya Sharma', points: 2450, level: 8, badges: ['Eco Warrior', 'Beach Guardian', 'Clean Streak'], eventsAttended: 15, wasteCollected: 125, rank: 1 },
-    { id: '2', name: 'Rajesh Kumar', points: 2200, level: 7, badges: ['Eco Warrior', 'Waste Hunter'], eventsAttended: 12, wasteCollected: 98, rank: 2 },
-    { id: '3', name: 'Anita Patel', points: 1980, level: 6, badges: ['Beach Guardian', 'Team Player'], eventsAttended: 10, wasteCollected: 87, rank: 3 },
-    { id: '4', name: 'Mumbai Eco Club', points: 1750, level: 6, badges: ['Community Leader'], eventsAttended: 8, wasteCollected: 76, rank: 4 },
-    { id: '5', name: 'Coastal Warriors', points: 1650, level: 5, badges: ['Eco Warrior'], eventsAttended: 9, wasteCollected: 65, rank: 5 },
-  ];
+  const [volunteers, setVolunteers] = useState<Volunteer[]>([])
+  const currentUser = volunteers[0] ?? { id: '', name: '', points: 0, level: 1, badges: [], eventsAttended: 0, wasteCollected: 0, rank: 0 }
 
-  const currentUser = volunteers[0];
+  useEffect(() => {
+    const load = async () => {
+      const data = await api.getVolunteers()
+      setVolunteers(data)
+    }
+    load()
+  }, [])
 
   const availableBadges = [
     { name: 'Eco Warrior', description: 'Attend 10+ cleanup events', icon: '🌱', unlocked: true },
